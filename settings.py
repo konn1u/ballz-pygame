@@ -4,7 +4,6 @@ import pygame
 TILE_COUNT_X = 5
 TILE_COUNT_Y = 10
 TILE_SIZE = 70
-
 WIDTH = TILE_COUNT_X * TILE_SIZE
 HEIGHT = (TILE_COUNT_Y + 1) * TILE_SIZE
 FPS = 60
@@ -14,12 +13,16 @@ WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 BLUE = (50, 50, 200)
 YELLOW = (255, 255, 0)
+RED = (255, 50, 50)
+ORANGE = (255, 165, 0)
+PURPLE = (160, 32, 240)
+CYAN = (0, 255, 255)
 
-# Физика и размеры объектов
+# Физика
 BALL_SPEED = 14
 BALL_RADIUS = 8
 PLAYER_SIZE = 30
 
-# Состояния игры
+# Состояния
 STATE_AIMING = "aiming"
 STATE_SHOOTING = "shooting"
