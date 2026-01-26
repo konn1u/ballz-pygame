@@ -35,6 +35,7 @@ class Ball(pygame.sprite.Sprite):
         self.vx, self.vy = vx, vy
         self.damage = 1 * damage_mult
         self.active = True
+        self.hit_bonuses = set()
 
     def update(self):
         if not self.active: return
@@ -72,6 +73,7 @@ class Projectile(pygame.sprite.Sprite):
         self.image.fill(color)
         self.rect = self.image.get_rect(center=(x, y))
         self.vx, self.vy = dx * 20, dy * 20
+        self.hit_tiles = set()
 
     def update(self):
         self.rect.x += self.vx
@@ -84,6 +86,7 @@ class Bonus(pygame.sprite.Sprite):
     def __init__(self, x_grid, y, b_type):
         super().__init__()
         self.type = b_type
+        self.activated = False  # НОВОЕ: по умолчанию бонус не активирован
         self.image = pygame.Surface((TILE_SIZE, TILE_SIZE), pygame.SRCALPHA)
         self.rect = self.image.get_rect(topleft=(x_grid * TILE_SIZE, y))
 
@@ -101,6 +104,8 @@ class Bonus(pygame.sprite.Sprite):
                              (TILE_SIZE // 2 + 8, TILE_SIZE // 2), 3)
             pygame.draw.line(self.image, color, (TILE_SIZE // 2, TILE_SIZE // 2 - 8),
                              (TILE_SIZE // 2, TILE_SIZE // 2 + 8), 3)
+        elif b_type == "damage":
+            pygame.draw.circle(self.image, color, (TILE_SIZE // 2, TILE_SIZE // 2), 5)
         elif b_type == "laser_h":
             pygame.draw.line(self.image, color, (TILE_SIZE // 2 - 10, TILE_SIZE // 2),
                              (TILE_SIZE // 2 + 10, TILE_SIZE // 2), 4)
@@ -120,5 +125,5 @@ class Tile(pygame.sprite.Sprite):
     def update_visual(self):
         color_val = min(255, 50 + self.hp * 10)
         self.image.fill((color_val, 50, 50))
-        text = self.font.render(str(int(self.hp)), True, WHITE)
-        self.image.blit(text, text.get_rect(center=(TILE_SIZE // 2, TILE_SIZE // 2)))
+        text_surf = self.font.render(str(int(self.hp)), True, WHITE)
+        self.image.blit(text_surf, text_surf.get_rect(center=(TILE_SIZE // 2, TILE_SIZE // 2)))

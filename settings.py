@@ -9,20 +9,17 @@ HEIGHT = (TILE_COUNT_Y + 1) * TILE_SIZE
 FPS = 60
 
 # Цвета
-WHITE = (255, 255, 255)
-BLACK = (0, 0, 0)
-BLUE = (50, 50, 200)
-YELLOW = (255, 255, 0)
-RED = (255, 50, 50)
-ORANGE = (255, 165, 0)
-PURPLE = (160, 32, 240)
-CYAN = (0, 255, 255)
+WHITE, BLACK, BLUE = (255, 255, 255), (0, 0, 0), (50, 50, 200)
+YELLOW, RED, ORANGE = (255, 255, 0), (255, 50, 50), (255, 165, 0)
+PURPLE, CYAN = (160, 32, 240), (0, 255, 255)
 
 # Физика
-BALL_SPEED = 14
-BALL_RADIUS = 8
-PLAYER_SIZE = 30
+BALL_SPEED, BALL_RADIUS, PLAYER_SIZE = 14, 8, 30
 
-# Состояния
+# Состояния игры
+STATE_MENU = "menu"
 STATE_AIMING = "aiming"
 STATE_SHOOTING = "shooting"
+STATE_GAMEOVER = "gameover"
+
+SAVE_FILE = "highscore.txt"
